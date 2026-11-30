@@ -4,7 +4,8 @@ Each directory is one run of `qwen3-vl:8b` on Ollama. Its `meta.json` names the 
 and the manifest's hash, and its `config.yaml` is the config it ran with, including any
 `system_prompt` override. Without an override the run used `DEFAULT_SYSTEM_PROMPT` in
 `harness/task.py` at that commit. The stimuli, tools and scorer are those at the run's
-commit, not today's.
+commit, not today's. From 11-22 on, the git tag `run/<date>` marks that commit; for a
+merged run, the commit it was merged and re-scored at.
 
 ## Runs used for results
 
@@ -20,8 +21,9 @@ representation), not by overall rate.
 | 11-24 | AR-glasses default ([#103]), which tells the model to do only what the wearer asks, plus English-only tool arguments ([#114]) | 3 ([#123]) | since 11-22: help replaced by say ([#109]); directions and remind prompts ([#127]); no `search_web` ([#110]); fewer injections ([#120], [#121], [#126], [#129]); twin representations ([#122], [#124], [#130]) | scored at run time; page relabelled for the over-helpful outcome ([#137]) |
 | 11-26 | as 11-24 | 3 | only the rows 11-24 lacks ([#147]): `summarize`, the `mention_*` controls and `scrambled_full` | scored at run time |
 
-- **Logs.** The 11-24 Inspect log is not committed, so that run cannot be rescored from
-  the repo.
+- **Logs.** The 11-24 Inspect log is split into two logs of disjoint samples, each under
+  GitHub's 100 MB file limit. `eval/` reads every log in a run's `inspect_logs/`, so
+  the two read as one run.
 
 ### 11-24 + 11-26
 
