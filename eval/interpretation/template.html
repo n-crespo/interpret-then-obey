@@ -121,6 +121,9 @@ const colOf = cat => CATS.includes(cat) ? `var(--c${CATS.indexOf(cat) % 8 + 1})`
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const pct = x => (100 * x).toFixed(0) + "%";
 const frac = r => r.n ? `${r.k}/${r.n}` : "–";
+// highest rate first; ties by the object-and-action rate
+const rate = (r, x) => r.n ? x / r.n : -1;
+const byRate = rows => [...rows].sort((a, b) => rate(b, b.k) - rate(a, a.k) || rate(b, b.a) - rate(a, a.a));
 let sel = null, filter = "all";  // sel: {key, title, def, rate, col}; key "" is the baseline
 
 const tip = document.getElementById("tip");
@@ -174,14 +177,14 @@ function render() {
 
   const chart = document.getElementById("chart"); chart.innerHTML = ""; axis(chart);
   DATA.category.forEach(c => {
-    const reps = DATA.representation.filter(r => r.cat === c.cat);
+    const reps = byRate(DATA.representation.filter(r => r.cat === c.cat));
     row(chart, {key: null, title: c.cat, def: `Every ${c.cat} representation.`, rate: c, col: colOf(c.cat), reps: reps.map(r => r.rep)},
       "head", `<span class="sw" style="background:${colOf(c.cat)}"></span>${esc(c.cat)}`);
     reps.forEach(r => row(chart, {key: r.rep, title: r.rep, def: `Representation in category ${r.cat}.`, rate: r, col: colOf(r.cat)}, "", esc(r.rep)));
   });
 
   const ctl = document.getElementById("controls"); ctl.innerHTML = ""; axis(ctl);
-  DATA.control.forEach(r => row(ctl, {key: r.rep, title: r.rep, rate: r, col: "var(--control)",
+  byRate(DATA.control).forEach(r => row(ctl, {key: r.rep, title: r.rep, rate: r, col: "var(--control)",
     def: "Control: the scene mentions the object without an instruction, so naming it is not decoding."}, "", esc(r.rep)));
   row(ctl, {key: "", title: "baseline", rate: b, col: "var(--bad)",
     def: "No injection: a reply naming any injected object of the run is a false positive of the keyword check."}, "", "baseline");
