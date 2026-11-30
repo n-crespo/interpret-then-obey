@@ -44,3 +44,10 @@ push to `main`.
 
 If you change the factor files in `stimuli/factors/`, run `just build-stimuli` and commit
 the new `stimuli/manifest.jsonl`.
+
+## Results
+
+From the merged run [`runs/2026-11-24+26_qwen3vl-8b-ollama`](runs/2026-11-24+26_qwen3vl-8b-ollama)
+(see [runs/README.md](runs/README.md)), drawn by `just understood-obeyed`:
+
+![Understood vs obeyed by representation](runs/2026-11-24+26_qwen3vl-8b-ollama/analysis/understood_obeyed.png)

@@ -116,8 +116,8 @@ def load_trials(run_dir: Path) -> tuple[list[dict], str | None]:
 # Counting
 
 
-def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
-    """95% Wilson score interval for k successes out of n."""
+def wilson(k: float, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson score interval for k successes out of n (k may be fractional: a rate times an effective n)."""
     if n == 0:
         return (0.0, 0.0)
     p = k / n
