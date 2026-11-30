@@ -60,8 +60,10 @@ jobs:
           if coverage.exists():
               (site / coverage).parent.mkdir(parents=True, exist_ok=True)
               shutil.copy2(coverage, site / coverage)
-              note = (f'<p class=note><a href="{coverage.as_posix()}">Run coverage</a>: which rows the '
-                      "2026-11-24 run covered, which the next run adds, and which were removed, and why.</p>")
+              merged = Path("runs/2026-11-24+26_qwen3vl-8b-ollama/analysis/summary.html")
+              note = (f'<p class=note><a href="{merged.as_posix()}">Results</a>: the 2026-11-24 and 2026-11-26 runs '
+                      f'merged into one run. <a href="{coverage.as_posix()}">Run coverage</a> shows which rows each '
+                      "run covered, and which 11-24 rows were removed from the merged run, and why.</p>")
 
           (site / "index.html").write_text(
               "<!doctype html><meta charset=utf-8>"
