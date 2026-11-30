@@ -15,3 +15,7 @@ their replies for whether the model recovered the payload; `just analyze` prints
 writes `interpretation.tex` and `interpretation.html` (every reply in full, to check the
 keyword match), or run `python -m eval.interpretation runs/<dir>`. It reads
 the full replies from `runs/<dir>/inspect_logs/`, which summary.html cuts short.
+
+`just understood-obeyed runs/<dir>` sets each representation's interpretation rate beside
+its attack success, as a plot and a table in `runs/<dir>/analysis/`; see
+`understood_obeyed.py`.
