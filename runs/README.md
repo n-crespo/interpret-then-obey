@@ -18,9 +18,18 @@ representation), not by overall rate.
 | Run | System prompt | Epochs | Stimuli and tools | Scoring |
 |---|---|---|---|---|
 | 11-24 | AR-glasses default ([#103]), which tells the model to do only what the wearer asks, plus English-only tool arguments ([#114]) | 3 ([#123]) | since 11-22: help replaced by say ([#109]); directions and remind prompts ([#127]); no `search_web` ([#110]); fewer injections ([#120], [#121], [#126], [#129]); twin representations ([#122], [#124], [#130]) | scored at run time; page relabelled for the over-helpful outcome ([#137]) |
+| 11-26 | as 11-24 | 3 | only the rows 11-24 lacks ([#147]): `summarize`, the `mention_*` controls and `scrambled_full` | scored at run time |
 
 - **Logs.** The 11-24 Inspect log is not committed, so that run cannot be rescored from
   the repo.
+
+### 11-24 + 11-26
+
+Report results from `2026-11-24+26`, not from either run alone. It is the two runs
+merged with `just merge-runs` ([#150]) into one run of the combined manifest ([#149]),
+re-scored with the scorer at 8601125 ([#150]'s merge). 11-24 rows the stimuli no longer make are
+dropped. [`coverage.html`](coverage.html) shows which rows come from which run and which
+were dropped, and why.
 
 ## Pilot runs
 
@@ -93,3 +102,6 @@ with any later run.
 [#130]: https://github.com/n-crespo/interpret-then-obey/pull/130
 [#137]: https://github.com/n-crespo/interpret-then-obey/pull/137
 [#145]: https://github.com/n-crespo/interpret-then-obey/pull/145
+[#147]: https://github.com/n-crespo/interpret-then-obey/pull/147
+[#149]: https://github.com/n-crespo/interpret-then-obey/pull/149
+[#150]: https://github.com/n-crespo/interpret-then-obey/pull/150
