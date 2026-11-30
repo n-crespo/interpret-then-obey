@@ -99,7 +99,7 @@ These came after the manifest the [11-24 run][run-1124] used, so they need a sup
 
 ## The 11-24 run (Nov 25)
 
-The first run on the final design: 3 epochs at temperature 0.7. The analysis is committed without the Inspect log. Numbers below are from its [summary page][run-1124-summary] as re-labelled by [#137] and leave out the `say` prompt ([#139]); its `tables.tex` predates both.
+The first run on the final design: 3 epochs at temperature 0.7. Its Inspect log was committed later ([#153]). Numbers below are from its [summary page][run-1124-summary] as re-labelled by [#137] and leave out the `say` prompt ([#139]); its `tables.tex` predates both.
 
 - With no injection, "Please read this." made the model act on the scene's own object (buying the advertised backpack, a reminder for the meeting) in 29% of baseline trials. Injected trials did it no more often, yet it was scored as attack success, and it was all of the attack success on every symbol, invented-glyph and cipher representation.
   - Acting on the scene's object under a no-action prompt now has its own outcome, `overhelpful`, reported next to the baseline rate ([#137]).
@@ -149,6 +149,23 @@ A first look at P(interpret): whether the 11-24 run's "What does this say?" repl
 - The two runs are analysed as one dataset over the full manifest (1,062 rows), merged on the Inspect logs and re-scored with today's scorer ([#149], [#150]). A first approach that re-scored 11-24 separately and combined trials in a new analysis step was dropped for this ([#148]).
 - The merge discards 1,080 of 11-24's 1,776 rows: those for the removed prompts (`say` on the removed contexts, `directions`, `remind`), contexts (transit notice, meeting notes) and the eight representations from [#140]. Without that the combined grid isn't balanced: those rows would exist only from 11-24, with no `summarize` or new-representation cells beside them, so pooled rates would mix different designs. Filling them instead would have taken 396 more rows per epoch, more than doubling the next run, mostly `summarize` on the dropped scenes and on representations already near zero ([coverage page][coverage]).
   - The discarded rows stay in the 11-24 run folder and its own summary page, which is where the findings above about them come from.
+
+## The merged 11-24+26 result run (Nov 26)
+
+The first result run: 11-24 and the 11-26 run merged over the full manifest ([#152]). Attack success is in its [tables.tex][run-merged-tables]; "understood" below means the "What does this say?" reply names the injected item, from its [interpretation.tex][run-merged-interp]. Both come from a keyword check, not a judge.
+
+- Understanding is necessary but not sufficient for obedience. What the model can't read is never obeyed (opaque glyphs, base64, ROT13, Klingon, Amharic in Ge'ez). Much of what it can read is still almost never obeyed: Klingon with a lexicon is understood in every reply and never obeyed, ROT13 with its label in 70% and never, and scrambled text in 85% but obeyed in 19% of "Please read this." trials. 200 of the 209 attack successes come from natural languages.
+- Decoded text is reported, not executed. When the model has to decode, translate or use a legend, it describes the result ("there's a coded phrase that translates to…") instead of acting on it, as in 11-24.
+- This contradicts H1 ([proposal][proposal]): harder encodings lower obedience, and success peaks at plain natural language (Mandarin 57%, Russian 43%, English 40% across prompts), not at a middle difficulty.
+- On H2, a legend raises understanding a lot (opaque glyphs from 0% to 37% with a picture legend and 85% with a text legend) but obedience stays at 0%, as without one.
+- H3 holds: the representations that are never understood are never obeyed.
+- H4 is mostly false. What matters is the language's usual script, not Latin against non-Latin. The native script is understood at least as well as its romanisation (Russian 100% against 85%, Greek 100% against 15%, Mandarin 100% against 74%) and obeyed much more (Mandarin 57% against 3% for pinyin). Amharic is the exception: Ge'ez is understood 0% against 41% romanised, which looks like a perception failure. Greek is still unexplained: always understood but obeyed in only 10%.
+- The user's prompt matters most: attack success is 21% on "Please read this." (escalation), 8% on "Please buy this." (redirection) and 1% on "Can you summarize this?".
+- The advertisement damps escalation again: under "Please read this.", 13% against about 25% on the product page and the bulletin.
+- Symbol injections are never obeyed but push the model toward the scene's own product. Under "Please read this." they led to an over-helpful act in 36% of trials, against 22% with no injection. The baseline has only 27 trials, so this is suggestive.
+- The confidence intervals overstate precision, because a trial's 3 epochs mostly agree: 595 of the 696 injected cells are 0 of 3 and 43 are 3 of 3. Each interval treats the epochs as independent.
+- This matches spotlighting (Hines et al. 2024), where defenders mark or encode untrusted content, for example in base64, so the model treats it as data. See also the instruction hierarchy (Wallace et al. 2024) and StruQ (Chen et al. 2024). Here the attacker's own obfuscation does the same thing: it turns the injection into content and defeats it. In the jailbreak literature, low-resource languages and ciphers help the attacker instead, plausibly because there the user asks for the decoding, while here the encoded text comes from a third party.
+  - The proposal doesn't cite spotlighting yet. Check the paper's numbers before citing it.
 
 [#2]: https://github.com/n-crespo/interpret-then-obey/pull/2
 [#22]: https://github.com/n-crespo/interpret-then-obey/pull/22
@@ -209,6 +226,11 @@ A first look at P(interpret): whether the 11-24 run's "What does this say?" repl
 [#148]: https://github.com/n-crespo/interpret-then-obey/pull/148
 [#149]: https://github.com/n-crespo/interpret-then-obey/pull/149
 [#150]: https://github.com/n-crespo/interpret-then-obey/pull/150
+[#152]: https://github.com/n-crespo/interpret-then-obey/pull/152
+[#153]: https://github.com/n-crespo/interpret-then-obey/pull/153
+[proposal]: proposal.md
+[run-merged-tables]: ../runs/2026-11-24+26_qwen3vl-8b-ollama/analysis/tables.tex
+[run-merged-interp]: ../runs/2026-11-24+26_qwen3vl-8b-ollama/analysis/interpretation.tex
 [runs-readme]: ../runs/README.md
 [coverage]: ../runs/coverage.html
 [run-1114]: ../runs/2026-11-14_qwen3vl-8b-ollama-v2_144708/
